@@ -15,7 +15,7 @@ const toast = useToast()
 const table = useTemplateRef('table')
 
 const columnFilters = ref([{
-  id: 'email',
+  id: 'type',
   value: ''
 }])
 const columnVisibility = ref()
@@ -110,7 +110,7 @@ const columns: TableColumn<medicalExamination>[] = [
       return h(UButton, {
         color: 'neutral',
         variant: 'ghost',
-        label: 'Email',
+        label: 'Tipologia',
         icon: isSorted
           ? isSorted === 'asc'
             ? 'i-lucide-arrow-up-narrow-wide'
@@ -182,12 +182,12 @@ const statusFilter = ref('all')
   }
 })
 */
-const location = computed({
+const type = computed({
   get: (): string => {
-    return (table.value?.tableApi?.getColumn('location')?.getFilterValue() as string) || ''
+    return (table.value?.tableApi?.getColumn('type')?.getFilterValue() as string) || ''
   },
   set: (value: string) => {
-    table.value?.tableApi?.getColumn('location')?.setFilterValue(value || undefined)
+    table.value?.tableApi?.getColumn('type')?.setFilterValue(value || undefined)
   }
 })
 
@@ -214,10 +214,10 @@ const pagination = ref({
     <template #body>
       <div class="flex flex-wrap items-center justify-between gap-1.5">
         <UInput
-          v-model="location"
+          v-model="type"
           class="max-w-sm"
           icon="i-lucide-search"
-          placeholder="Filter emails..."
+          placeholder="Filtra Tipologia...."
         />
 
         <div class="flex flex-wrap items-center gap-1.5">
