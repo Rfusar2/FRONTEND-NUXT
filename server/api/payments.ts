@@ -1,18 +1,7 @@
 import { defineEventHandler } from 'nuxt/server'
 import type { Payment } from '~/types'
 
-const formattedDate = (date: Date) =>
-  new Intl.DateTimeFormat('it-IT', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(date)
-
-const formattedAmount = (amount: number) =>
-  new Intl.NumberFormat('it-IT', {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(amount)
+import { formattedDate, formattedAmount } from '../../app/utils/index'
 
 const customers: Payment[] = [
   {

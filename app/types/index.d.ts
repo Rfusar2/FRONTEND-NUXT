@@ -25,8 +25,19 @@ export interface Payament {
   provider: string
   status: PayementStatus
   date: string
-  amount: number
+  amount: string
 }
+
+export interface medicalExamination {
+  date: string
+  hours: string
+  location: string
+  type: string
+  status: PayementStatus
+  amount: string
+}
+
+
 export interface Mail {
   id: number
   unread?: boolean

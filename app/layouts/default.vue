@@ -21,6 +21,13 @@ const links = [[{
       open.value = false
     }
   }, {
+    label: 'Visite Mediche',
+    to: '/visiteMediche',
+    exact: true,
+    onSelect: () => {
+      open.value = false
+    }
+  }, {
     label: 'Pagamenti',
     to: '/pagamenti',
     onSelect: () => {

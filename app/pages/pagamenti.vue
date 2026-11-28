@@ -91,7 +91,7 @@ const columns: TableColumn<Payment>[] = [
   },
   {
     accessorKey: 'provider',
-    header: 'Chi pagare'
+    header: 'Oggetto'
   },
   {
     accessorKey: 'status',

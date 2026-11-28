@@ -9,7 +9,8 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "git": "git add . && git commit -m \"update\" && git push origin master"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.158",
