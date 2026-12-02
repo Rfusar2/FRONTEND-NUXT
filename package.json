@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "git": "git add . && git commit -m \"update\" && git push origin master"
+    "git": "git add . && git commit -m \"update\" && git push origin master",
+    "docker": "sudo docker build -t dashboard-casa ."
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.158",

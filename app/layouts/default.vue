@@ -3,108 +3,64 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
 const toast = useToast()
+const {user} = useAuth()
 
 const open = ref(false)
 
-const links = [[{
-  label: 'Home',
-  icon: 'i-lucide-house',
-  onSelect: () => {
-    open.value = false
-  },
-  type: 'trigger',
-  children: [{
-    label: 'Appuntamenti',
-    to: '/appuntamenti',
-    exact: true,
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Visite Mediche',
-    to: '/visiteMediche',
-    exact: true,
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Pagamenti',
-    to: '/pagamenti',
-    onSelect: () => {
-      open.value = false
-    }
-  }]
-}, {
-  label: 'Cerca Investimenti',
-  icon: 'i-lucide-inbox',
-  onSelect: () => {
-    open.value = false
-  },
-  type: 'trigger',
-  children: [{
-    label: 'BTP-BOT',
-    to: '/settings',
-    exact: true,
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Azioni',
-    to: '/settings/members',
-    onSelect: () => {
-      open.value = false
-    }
-  }]
-}, {
-  label: 'Password Manager',
-  icon: 'i-lucide-users',
-  to: '/pwmgr',
-  onSelect: () => {
-    open.value = false
-  }
-},/*{
-  label: 'Settings',
-  to: '/settings',
-  icon: 'i-lucide-settings',
-  defaultOpen: false,
-  type: 'trigger',
-  children: [{
-    label: 'General',
-    to: '/settings',
-    exact: true,
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Members',
-    to: '/settings/members',
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Notifications',
-    to: '/settings/notifications',
-    onSelect: () => {
-      open.value = false
-    }
-  }, {
-    label: 'Security',
-    to: '/settings/security',
-    onSelect: () => {
-      open.value = false
-    }
-  }]
-}], [{
-  label: 'Feedback',
-  icon: 'i-lucide-message-circle',
-  to: 'https://github.com/nuxt-ui-templates/dashboard',
-  target: '_blank'
-}, {
-  label: 'Help & Support',
-  icon: 'i-lucide-info',
-  to: 'https://github.com/nuxt-ui-templates/dashboard',
-  target: '_blank'
-}*/]] satisfies NavigationMenuItem[][]
+import {linksSidebarUser, linksSidebarAdmin} from '~/data/sidebar'
+
+const links = user.value.rule=="admin" ? linksSidebarAdmin : linksSidebarUser
+
+//const links = [[{
+//  label: 'Home',
+//  icon: 'i-lucide-house',
+//  onSelect: () => {
+//    open.value = false
+//  },
+//  type: 'trigger',
+//  children: [{
+//    label: 'Visite Mediche',
+//    to: '/visiteMediche',
+//    exact: true,
+//    onSelect: () => {
+//      open.value = false
+//    }
+//  }, {
+//    label: 'Pagamenti',
+//    to: '/pagamenti',
+//    onSelect: () => {
+//      open.value = false
+//    }
+//  }]
+//}, {
+//  label: 'Cerca Investimenti',
+//  icon: 'i-lucide-inbox',
+//  onSelect: () => {
+//    open.value = false
+//  },
+//  type: 'trigger',
+//  children: [{
+//    label: 'BTP-BOT',
+//    to: '/settings',
+//    exact: true,
+//    onSelect: () => {
+//      open.value = false
+//    }
+//  }, {
+//    label: 'Azioni',
+//    to: '/settings/members',
+//    onSelect: () => {
+//      open.value = false
+//    }
+//  }]
+//}, {
+//  label: 'Password Manager',
+//  icon: 'i-lucide-users',
+//  to: '/pwmgr',
+//  onSelect: () => {
+//    open.value = false
+//  }
+//}]] satisfies NavigationMenuItem[][]
 
 const groups = computed(() => [{
   id: 'links',
@@ -122,30 +78,30 @@ const groups = computed(() => [{
   }]
 }])
 
-onMounted(async () => {
-  const cookie = useCookie('cookie-consent')
-  if (cookie.value === 'accepted') {
-    return
-  }
-
-  toast.add({
-    title: 'We use first-party cookies to enhance your experience on our website.',
-    duration: 0,
-    close: false,
-    actions: [{
-      label: 'Accept',
-      color: 'neutral',
-      variant: 'outline',
-      onClick: () => {
-        cookie.value = 'accepted'
-      }
-    }, {
-      label: 'Opt out',
-      color: 'neutral',
-      variant: 'ghost'
-    }]
-  })
-})
+//onMounted(async () => {
+//  const cookie = useCookie('cookie-consent')
+//  if (cookie.value === 'accepted') {
+//    return
+//  }
+//
+//  toast.add({
+//    title: 'We use first-party cookies to enhance your experience on our website.',
+//    duration: 0,
+//    close: false,
+//    actions: [{
+//      label: 'Accept',
+//      color: 'neutral',
+//      variant: 'outline',
+//      onClick: () => {
+//        cookie.value = 'accepted'
+//      }
+//    }, {
+//      label: 'Opt out',
+//      color: 'neutral',
+//      variant: 'ghost'
+//    }]
+//  })
+//})
 </script>
 
 <template>

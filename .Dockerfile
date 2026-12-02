@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+.git
+.github
+.data
+.env
+*.zip
+README.md
