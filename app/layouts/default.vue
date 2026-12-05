@@ -3,13 +3,13 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 
 const route = useRoute()
 const toast = useToast()
-const {user} = useAuth()
+const {user, isAdmin} = useAuth()
 
 const open = ref(false)
 
 import {linksSidebarUser, linksSidebarAdmin} from '~/data/sidebar'
 
-const links = user.value.rule=="admin" ? linksSidebarAdmin : linksSidebarUser
+const links = isAdmin ? linksSidebarAdmin : linksSidebarUser
 
 //const links = [[{
 //  label: 'Home',

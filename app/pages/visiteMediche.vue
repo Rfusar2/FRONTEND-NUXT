@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 import type { TableColumn } from '@nuxt/ui'
 import { upperFirst } from 'scule'
 import { getPaginationRowModel } from '@tanstack/table-core'

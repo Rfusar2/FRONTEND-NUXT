@@ -15,10 +15,12 @@ export interface User {
 
 
 export interface PwMgr {
-  site: string
-  password: string
-  lastUpdate: string
-  link?: string
+  Id: string
+  IdUser: string
+  Site: string
+  Value: string
+  LastUpdate: string
+  Link?: string
 }
 
 export interface Payament {

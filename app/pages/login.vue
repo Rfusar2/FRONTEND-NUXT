@@ -7,22 +7,23 @@ definePageMeta({
 })
 
 const form = reactive({
-  email: '',
+  name: '',
   password: ''
 })
 
 const submit = async () => {
-  //await login(form.email, form.password)
+  console.log(form.name, form.password)
+  await login(form.name, form.password)
 }
 </script>
 
 <template>
-  <UForm :state="form" @submit="submit">
-    <UFormField label="Email">
-      <UInput v-model="form.email" type="email" />
+  <UForm :state="form" @submit.prevent="submit">
+    <UFormField label="Email" class="mb-4">
+      <UInput v-model="form.name" />
     </UFormField>
 
-    <UFormField label="Password">
+    <UFormField label="Password" class="mb-4">
       <UInput v-model="form.password" type="password" />
     </UFormField>
 

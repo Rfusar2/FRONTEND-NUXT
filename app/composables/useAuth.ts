@@ -4,40 +4,41 @@
 
 export const useAuth = () => {
   const user = useState<{
+    idUser: string
     name: string
-    rule: 'admin' | 'user'
+    role: 'admin' | 'user'
 
   } | null>('auth-user', () => null)
   const loading = useState<boolean>('auth-loading', () => false)
 
   const isLogged = computed(() => !!user.value)
-  const isAdmin = computed(() => user.value?.role === 'admin')
+  const isAdmin = computed(() => user.value?.rule === 'admin')
 
   // Recupera l'utente dalla sessione
-  const fetchUser = async () => {
-    //try {
-    //  user.value = await $fetch<User>('/api/auth/me', {
-    //    credentials: 'include'
-    //  })
-    //} catch {
-    //  user.value = null
-    //}
-    user.value={
-      name: 'Riccardo Fusaro',
-      rule: 'user',
-    }
-  }
+const fetchUser = async () => {
+  try {
+    user.value = await $fetch("/api/session", {
+      method: 'POST',
+      body: {id: user.value?.idUser},
+      credentials: 'include',
+    })
 
+  } catch (error) {
+    user.value = null
+    console.log('Errore fetchUser:', error)
+  }
+}
   // Login
-  const login = async (email: string, password: string) => {
+  const login = async (name: string, password: string) => {
     loading.value = true
 
     try {
-      //await $fetch('/api/auth/login', {
-      //  method: 'POST',
-      //  body: { email, password },
-      //  credentials: 'include'
-      //})
+      user.value = await $fetch<{ idUser: number }>('/api/login', {
+        method: 'POST',
+        body: { name, password },
+        credentials: 'include'
+      })
+
 
       await fetchUser()
 
@@ -45,12 +46,16 @@ export const useAuth = () => {
         throw new Error('Impossibile recuperare la sessione')
       }
 
-      await navigateTo('/dashboard')
+
+      await navigateTo('/')
+
+    } catch (error) {
+      console.error('Login error:', error)
+      throw error
     } finally {
       loading.value = false
     }
   }
-
   // Logout
   //const logout = async () => {
   //  loading.value = true
@@ -72,7 +77,7 @@ export const useAuth = () => {
     loading,
     isLogged,
     isAdmin,
-    //login,
+    login,
     //logout,
     fetchUser
   }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 import type { TableColumn } from '@nuxt/ui'
 import { upperFirst } from 'scule'
 import { getPaginationRowModel } from '@tanstack/table-core'
@@ -15,15 +16,21 @@ const toast = useToast()
 const table = useTemplateRef('table')
 
 const columnFilters = ref([{
-  id: 'site',
+  id: 'Site',
   value: ''
 }])
 const columnVisibility = ref()
 const rowSelection = ref({})
 
-const { data, status } = await useFetch<PwMgr[]>('/api/pws', {
-  lazy: true
+const {user}= useAuth()
+
+const data = await $fetch('/api/pws', {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: {idUser: user.value.IdUser},
 })
+
+console.log(data)
 
 function getRowItems(row: Row<PwMgr>) {
   return [
@@ -90,37 +97,37 @@ const columns: TableColumn<PwMgr>[] = [
       })
   },
   {
-    accessorKey: 'site',
+    accessorKey: 'Site',
     header: 'Sito'
   },
   {
-    accessorKey: 'password',
+    accessorKey: 'Value',
     header: 'Password',
     cell: ({ row }) => {
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', undefined, [
           //h('p', { class: 'font-medium text-highlighted' }, row.original.password),
-          h('p', { class: '' }, row.original.password)
+          h('p', { class: '' }, row.original.Value)
         ])
       ])
     }
   },
   {
-    accessorKey: 'link',
+    accessorKey: 'Link',
     header: 'link',
     cell: ({ row }) => {
       return h('div', { class: 'flex items-center gap-3' }, [
         h('div', undefined, [
           //h('p', { class: 'font-medium text-highlighted' }, row.original.password),
-          h('p', { class: '' }, row.original.link)
+          h('p', { class: '' }, row.original.Link)
         ])
       ])
     }
   },
   {
-    accessorKey: 'lastUpdate',
+    accessorKey: 'LastUpdate',
     header: 'Ultimo Aggiornamento',
-    cell: ({ row }) => row.original.lastUpdate
+    cell: ({ row }) => row.original.LastUpdate
   },
   {
     id: 'actions',
@@ -167,10 +174,10 @@ const statusFilter = ref('all')
 
 const siteName = computed({
   get: (): string => {
-    return (table.value?.tableApi?.getColumn('site')?.getFilterValue() as string) || ''
+    return (table.value?.tableApi?.getColumn('Site')?.getFilterValue() as string) || ''
   },
   set: (value: string) => {
-    table.value?.tableApi?.getColumn('site')?.setFilterValue(value || undefined)
+    table.value?.tableApi?.getColumn('Site')?.setFilterValue(value || undefined)
   }
 })
 
